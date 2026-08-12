@@ -1,0 +1,21 @@
+﻿@model List<ValidadorDocumentosIA.Models.Persona>
+
+<h2>Personas registradas</h2>
+<a asp-action="Crear" class="btn btn-primary mb-3">Registrar nueva persona</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr><th>Nombres</th><th>Apellidos</th><th>Identificación</th><th># Documentos</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Nombres</td>
+                <td>@p.Apellidos</td>
+                <td>@p.NumeroIdentificacion</td>
+                <td>@p.Documentos.Count</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,18 @@
+﻿@model List<ValidadorDocumentosIA.Models.PlantillaDocumento>
+
+<h2>Plantillas de referencia</h2>
+<a asp-action="Cargar" class="btn btn-primary mb-3">Cargar nueva plantilla</a>
+
+<table class="table table-bordered">
+    <thead><tr><th>Nombre</th><th>Archivo original</th><th>Fecha de carga</th></tr></thead>
+    <tbody>
+        @foreach (var pl in Model)
+        {
+            <tr>
+                <td>@pl.Nombre</td>
+                <td>@pl.NombreArchivoOriginal</td>
+                <td>@pl.FechaCarga.ToLocalTime()</td>
+            </tr>
+        }
+    </tbody>
+</table>

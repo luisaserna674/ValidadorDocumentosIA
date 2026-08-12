@@ -1,0 +1,48 @@
+﻿@model ValidadorDocumentosIA.Models.ResultadoValidacion
+
+<h2>Resultado de la validación</h2>
+
+<p><strong>Veredicto general:</strong> @Model.VeredictoGeneral</p>
+<p><strong>% de coincidencia de estructura:</strong> @Model.PorcentajeCoincidenciaEstructura.ToString("P0")</p>
+<p><strong>Resumen:</strong> @Model.Resumen</p>
+
+<h4>Comparación de estructura (documento vs. plantilla)</h4>
+<table class="table table-bordered">
+    <thead>
+        <tr><th>Sección</th><th>¿En plantilla?</th><th>¿En documento?</th><th>¿Coincide?</th><th>Observación</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model.Estructura)
+        {
+            <tr class="@(e.Coincide ? "table-success" : "table-warning")">
+                <td>@e.Seccion</td>
+                <td>@(e.PresenteEnPlantilla ? "Sí" : "No")</td>
+                <td>@(e.PresenteEnDocumento ? "Sí" : "No")</td>
+                <td>@(e.Coincide ? "Sí" : "No")</td>
+                <td>@e.Observacion</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h4>Comparación de datos (documento vs. persona registrada)</h4>
+<table class="table table-bordered">
+    <thead>
+        <tr><th>Campo</th><th>Valor esperado</th><th>Valor en documento</th><th>¿Coincide?</th><th>Confianza</th><th>Observación</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var d in Model.DatosPersona)
+        {
+            <tr class="@(d.Coincide ? "table-success" : "table-danger")">
+                <td>@d.Campo</td>
+                <td>@d.ValorEsperado</td>
+                <td>@d.ValorExtraidoDocumento</td>
+                <td>@(d.Coincide ? "Sí" : "No")</td>
+                <td>@d.Confianza.ToString("P0")</td>
+                <td>@d.Observacion</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Cargar" class="btn btn-secondary">Validar otro documento</a>

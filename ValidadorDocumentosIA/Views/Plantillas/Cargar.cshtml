@@ -1,0 +1,19 @@
+﻿@model ValidadorDocumentosIA.Models.CargarPlantillaViewModel
+
+<h2>Cargar plantilla de referencia</h2>
+
+<form asp-action="Cargar" method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label class="form-label">Nombre de la plantilla</label>
+        <input asp-for="Nombre" class="form-control" placeholder="Ej: Certificado de notas oficial" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Archivo PDF de la plantilla</label>
+        <input type="file" name="ArchivoPlantilla" accept="application/pdf" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Cargar y procesar</button>
+</form>

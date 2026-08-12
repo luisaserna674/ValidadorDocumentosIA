@@ -1,0 +1,37 @@
+﻿@model ValidadorDocumentosIA.Models.CargarDocumentoViewModel
+
+<h2>Cargar documento para validar</h2>
+
+<form asp-action="Cargar" method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label class="form-label">Persona</label>
+        <select name="PersonaId" class="form-select" required>
+            <option value="">-- Selecciona --</option>
+            @foreach (var p in Model.PersonasDisponibles)
+            {
+                <option value="@p.Id">@p.Nombres @p.Apellidos (@p.NumeroIdentificacion)</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Plantilla de referencia</label>
+        <select name="PlantillaId" class="form-select" required>
+            <option value="">-- Selecciona --</option>
+            @foreach (var pl in Model.PlantillasDisponibles)
+            {
+                <option value="@pl.Id">@pl.Nombre</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Documento PDF de la persona</label>
+        <input type="file" name="ArchivoDocumento" accept="application/pdf" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Validar documento</button>
+</form>
